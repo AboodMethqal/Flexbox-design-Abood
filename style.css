@@ -1,24 +1,59 @@
 /* Reset & Base */
+:root {
+  --primary: #0078d7;
+  --accent: #ffeb3b;
+  --bg: #f9f9f9;
+  --text: #333;
+  --max-width: 1100px;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  /* Use a responsive root font-size for easier scaling */
+  font-size: 16px;
+}
+
 body {
   font-family: "Poppins", sans-serif;
-  color: #333;
-  background-color: #f9f9f9;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  /* fluid base font-size between 14px and 18px */
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+
+/* Make all images responsive by default */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Utility centered container */
+.container {
+  width: 90%;
+  max-width: var(--max-width);
+  margin: 0 auto;
 }
 
 /* Header */
 header {
-  background: #0078d7;
+  background: var(--primary);
   color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+  /* allow stacking on small screens */
 }
 
 .logo-container {
@@ -33,26 +68,30 @@ header {
   border-radius: 50%;
   background: white;
   padding: 5px;
-  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
 }
+
 .logo {
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-size: clamp(1.25rem, 1.6vw, 1.8rem);
+  font-weight: 700;
 }
+
 .logo span {
-  color: #ffeb3b;
+  color: var(--accent);
 }
 
 .nav-links {
   list-style: none;
   display: flex;
   gap: 1.5rem;
+  align-items: center;
 }
 
 .nav-links a {
   color: white;
   text-decoration: none;
   font-weight: 500;
+  padding: 0.25rem 0.35rem;
 }
 
 .nav-links a:hover,
@@ -67,16 +106,18 @@ header {
   justify-content: space-between;
   padding: 3rem;
   background: white;
+  gap: 2rem;
   flex-wrap: wrap;
 }
 
 .hero-text {
-  max-width: 500px;
+  flex: 1 1 360px;
+  max-width: 580px;
 }
 
 .hero-text h2 {
-  font-size: 2rem;
-  color: #0078d7;
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  color: var(--primary);
   margin-bottom: 1rem;
 }
 
@@ -86,20 +127,22 @@ header {
 }
 
 .hero-img {
-  width: 45%;
+  flex: 1 1 320px;
+  max-width: 400px;
   border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 .btn {
   display: inline-block;
   padding: 0.7rem 1.5rem;
-  background: #0078d7;
+  background: var(--primary);
   color: white;
-  border-radius: 5px;
+  border-radius: 6px;
   text-decoration: none;
   font-weight: 600;
 }
+
 .btn:hover {
   background: #005fa3;
 }
@@ -108,20 +151,22 @@ header {
 .features {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
   gap: 2rem;
   padding: 3rem;
   flex-wrap: wrap;
   background: #f4f4f4;
 }
+
 .feature {
   background: white;
-  padding: 2rem;
+  padding: 1.8rem;
   border-radius: 10px;
   text-align: center;
   width: 250px;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
 }
+
 .feature img {
   width: 60px;
   margin-bottom: 1rem;
@@ -135,13 +180,18 @@ header {
   padding: 3rem;
   flex-wrap: wrap;
 }
+
 .about img {
-  width: 45%;
+  flex: 1 1 320px;
+  max-width: 400px;
   border-radius: 10px;
 }
+
 .about-text {
-  max-width: 500px;
+  flex: 1 1 320px;
+  max-width: 600px;
 }
+
 .about-text p {
   margin: 1rem 0;
   line-height: 1.6;
@@ -152,6 +202,7 @@ header {
   padding: 3rem;
   text-align: center;
 }
+
 .product-container {
   display: flex;
   gap: 2rem;
@@ -159,13 +210,15 @@ header {
   justify-content: center;
   margin-top: 2rem;
 }
+
 .product-card {
   background: white;
   width: 280px;
   border-radius: 10px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
   padding: 1rem;
 }
+
 .product-card img {
   width: 100%;
   border-radius: 10px;
@@ -177,19 +230,23 @@ header {
   padding: 3rem;
   text-align: center;
 }
+
 .contact-form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  width: 350px;
+  width: 100%;
+  max-width: 420px;
   margin: 1.5rem auto;
 }
+
 .contact-form input,
 .contact-form textarea {
   padding: 0.8rem;
   border: 1px solid #ccc;
   border-radius: 5px;
 }
+
 .contact-info {
   margin-top: 1.5rem;
   line-height: 1.8;
@@ -197,40 +254,126 @@ header {
 
 /* Footer */
 footer {
-  background: #222;
+  background: #334ebc;
   color: white;
   text-align: center;
   padding: 1.5rem 0;
 }
+
 .footer-links {
-  list-style: none;
-  display: flex;
+  list-style:none;
+  display: grid;
+grid-template-columns: repeat(4, 1fr); /* 3 أعمدة متساوية */
+  gap: 10px 40px; /* المسافات بين الصفوف والأعمدة */
+  text-align: center;
   justify-content: center;
-  gap: 1.5rem;
+
   margin-bottom: 0.8rem;
 }
+
 .footer-links a {
   color: #ddd;
   text-decoration: none;
+  font-weight: bold;
 }
+
 .footer-links a:hover {
   color: white;
 }
 
-/* Responsive */
+/* Responsive breakpoints */
+@media (max-width: 900px) {
+  .hero {
+    padding: 2rem;
+  }
+
+  header {
+    padding: 0.8rem 1.2rem;
+  }
+}
+
 @media (max-width: 768px) {
+
+  /* stack header elements */
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logo-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+  }
+
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+
   .hero {
     flex-direction: column;
     text-align: center;
+    padding: 1.5rem;
   }
+
   .hero-img {
     width: 100%;
-    margin-top: 1.5rem;
+    margin-top: 1rem;
   }
+
   .about {
     flex-direction: column;
   }
+
   .about img {
     width: 100%;
   }
+
+  .feature {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 0.7rem 0.8rem;
+  }
+
+  .logo-img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .hero-text h2 {
+    font-size: 1.4rem;
+  }
+
+  .btn {
+    padding: 0.6rem 1rem;
+  }
+}
+
+/* small visual polish */
+a.btn,
+button.btn {
+  transition: background .2s ease, transform .12s ease;
+}
+
+a.btn:active,
+button.btn:active {
+  transform: translateY(1px);
 }

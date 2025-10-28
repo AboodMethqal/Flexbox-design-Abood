@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Create Account</title>
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Create Account</h1>
+    <p class="lead">Fill in the fields below to create a new account.</p>
+
+    <form class="form" action="#" method="post" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="e.g. aboody" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="name@example.com" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter a strong password" minlength="6" required>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Confirm Password</label>
+        <input id="confirm" name="confirm" type="password" placeholder="Re-enter your password" minlength="6" required>
+      </div>
+
+      <button class="btn primary" type="submit">Create Account</button>
+
+      <p class="muted">Once your account is created you can sign in from the <a class="link" href="login.html">Sign In</a> page.</p>
+    </form>
+
+    <footer>© 2025 AboodSite</footer>
+  </main>
+</body>
+</html>
